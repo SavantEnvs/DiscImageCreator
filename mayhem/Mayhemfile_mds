@@ -1,0 +1,12 @@
+project: savantenvs/DiscImageCreator
+target: mds
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mds/testsuite
+cmds:
+  # The real CLI `DiscImageCreator mds <file.mds>`, driven in-process by mayhem/cli_file_fuzzer.cc:
+  # each input is written to fuzz.mds in a private $TMPDIR scratch dir (the CLI needs the .mds suffix
+  # and writes its report beside the input) and the CLI's own main() runs on it.
+  - cmd: /mayhem/mds-fuzzer
+    libfuzzer: true
+    timeout: 10
