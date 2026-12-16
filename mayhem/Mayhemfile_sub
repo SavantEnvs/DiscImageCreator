@@ -1,0 +1,12 @@
+project: savantenvs/DiscImageCreator
+target: sub
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sub/testsuite
+cmds:
+  # The real CLI `DiscImageCreator sub <file.sub>`, driven in-process by mayhem/cli_file_fuzzer.cc:
+  # each input is written to fuzz.sub in a private $TMPDIR scratch dir (the CLI needs the .sub suffix
+  # and writes its report beside the input) and the CLI's own main() runs on it.
+  - cmd: /mayhem/sub-fuzzer
+    libfuzzer: true
+    timeout: 10

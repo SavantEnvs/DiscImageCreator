@@ -1,0 +1,13 @@
+project: savantenvs/DiscImageCreator
+target: bd
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/bd/testsuite
+cmds:
+  # The real CLI `DiscImageCreator bd <drive> <out.iso> <speed>`, linked with an emulated SCSI
+  # BD-ROM drive (mayhem/emu_drive.cc): the drive path is the input, a BD image of 2048-byte
+  # sectors the emulator serves for READ(10)/READ(12). The dump (out.iso + logs) goes to the cwd.
+  - cmd: /mayhem/DiscImageCreator-emu bd @@ out.iso 4
+    filepath: input.img
+    afl: true
+    timeout: 20

@@ -1,0 +1,12 @@
+project: savantenvs/DiscImageCreator
+target: ifo
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/ifo/testsuite
+cmds:
+  # AnalyzeIfoFile, the DVD-Video IFO parser the `dvd` command runs on a mounted disc, called by
+  # mayhem/ifo_fuzzer.cc on a scratch VIDEO_TS/ tree unpacked from each input:
+  # [u16 N][N bytes VIDEO_TS.IFO][rest = VTS_nn_0.IFO].
+  - cmd: /mayhem/ifo-fuzzer
+    libfuzzer: true
+    timeout: 10

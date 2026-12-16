@@ -1,0 +1,14 @@
+project: savantenvs/DiscImageCreator
+target: cd
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/cd/testsuite
+cmds:
+  # The real CLI `DiscImageCreator cd <drive> <out.bin> <speed>`, linked with an emulated SCSI
+  # CD-ROM drive (mayhem/emu_drive.cc): the drive path is the input, a CD image of raw 2352-byte
+  # sectors served for READ CD (scrambled when read as CD-DA, with a generated subchannel) and
+  # READ(10). The dump (.bin/.scm/.img/.sub/.cue/.ccd + logs) goes to the cwd.
+  - cmd: /mayhem/DiscImageCreator-emu cd @@ out.bin 4
+    filepath: input.img
+    afl: true
+    timeout: 30
